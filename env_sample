@@ -1,0 +1,6 @@
+
+PORT=8080
+DB_HOST=account-db
+DB_USER=account_user
+DB_PASS=account_pass
+DB_NAME=account_db

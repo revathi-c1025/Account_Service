@@ -1,0 +1,87 @@
+
+openapi: 3.0.0
+info:
+  title: Account Service API
+  version: 1.0.0
+paths:
+  /accounts:
+    post:
+      summary: Create a new account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Account'
+      responses:
+        '201':
+          description: Account created
+    put:
+      summary: Update account status
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AccountUpdate'
+      responses:
+        '200':
+          description: Account updated
+    delete:
+      summary: Close account
+      parameters:
+        - in: query
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: Account ID to close
+      responses:
+        '200':
+          description: Account closed
+  /accounts/balance:
+    get:
+      summary: Get account balance
+      parameters:
+        - in: query
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: Account ID
+      responses:
+        '200':
+          description: Balance retrieved
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  balance:
+                    type: number
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: OK
+components:
+  schemas:
+    Account:
+      type: object
+      properties:
+        customer_id:
+          type: integer
+        name:
+          type: string
+        balance:
+          type: number
+        status:
+          type: string
+    AccountUpdate:
+      type: object
+      properties:
+        id:
+          type: integer
+        status:
+          type: string

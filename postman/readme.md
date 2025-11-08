@@ -1,0 +1,1 @@
+Postman collection for Account Service with full CRUD and balance endpoints.

@@ -1,0 +1,19 @@
+
+version: '3.8'
+services:
+  account-service:
+    build: .
+    ports:
+      - "8080:8080"
+    env_file:
+      - env_sample
+    depends_on:
+      - account-db
+  account-db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: account_user
+      POSTGRES_PASSWORD: account_pass
+      POSTGRES_DB: account_db
+    ports:
+      - "5432:5432"
